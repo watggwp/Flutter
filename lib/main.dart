@@ -1,3 +1,5 @@
+import 'package:date_time_picker/date_time_picker.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -37,6 +39,18 @@ class HomePageState extends State<HomePage>{
             SizedBox(height: 20,),
             // Text("Name  :"),
             textFieldName(),
+            SizedBox(height: 20,),
+            DateTimePicker(
+              type: DateTimePickerType.dateTimeSeparate,
+              dateMask: 'd MMM, yyy',
+              initialValue: DateTime.now().toString(),
+              firstDate:  DateTime(2000),
+              lastDate: DateTime(2100),
+              icon: const Icon(Icons.event),
+              dateLabelText: 'วันที่',
+              timeHintText: 'เวลา',
+              onChanged: (val) => print(val),
+            ),
             SizedBox(height: 40,),
             // Text("String  :"),
             Text('$varStr'),
@@ -45,7 +59,7 @@ class HomePageState extends State<HomePage>{
       ),
     ),
     floatingActionButton: FloatingActionButton(
-      child: const Icon(Icons.settings, size: 30, color: Colors.red,),
+      child: const Icon(Icons.pedal_bike, size: 30, color: Colors.red,),
       onPressed: (){print('ได้กดปุ่มเรียบร้อย');},
     ),
   );
